@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { setupAuth } from "./auth";
+import { setupAuth, hashPassword } from "./auth";
 
 export async function registerRoutes(httpServer: Server, app: Express): Promise<Server> {
   setupAuth(app);
@@ -137,15 +137,12 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   // Seed Data (Admin user)
   const existingUser = await storage.getUserByUsername("sameerliaqat81@gmail.com");
   if (!existingUser) {
-    // Note: We need to use the hashPassword helper from auth.ts or similar. 
-    // Since we can't easily import it here without circular deps or restructuring, 
-    // I will let the user create the admin account via the /api/register endpoint using curl or just add it here if I could.
-    // However, I can't import hashPassword because it's in auth.ts which imports storage which imports auth... circular dependency?
-    // Actually auth.ts imports storage, storage doesn't import auth.
-    // But routes imports auth. So I can use it if I export hashPassword.
-    // Let's keep it simple: The admin will need to register via the hidden register endpoint or I can seed it if I move hashPassword to a utility.
-    // For now, I'll skip auto-seeding the user to avoid complexity in this fast-turn, 
-    // but I'll add seed cities.
+    const hashedPassword = await hashPassword("@@@@Sameer12345");
+    await storage.createUser({
+      username: "sameerliaqat81@gmail.com",
+      password: hashedPassword,
+      role: "admin",
+    });
   }
 
   const cities = await storage.getCities();
