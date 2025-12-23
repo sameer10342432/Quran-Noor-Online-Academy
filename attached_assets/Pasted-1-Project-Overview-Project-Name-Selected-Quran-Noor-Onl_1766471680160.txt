@@ -1,0 +1,326 @@
+1. Project Overview
+
+Project Name (Selected): Quran Noor Online Academy
+Tagline: Learn Quran Online from Qualified Teachers – Anywhere in Pakistan
+
+Project Goal:
+Pakistan ke har shehar se bachon ke liye online Quran teaching provide karna aur inquiries ko CMS admin panel mein manage karna.
+
+2. Target Audience
+Primary Users
+
+Parents looking for online Quran teachers for kids
+
+Children (Age 4–15)
+
+Secondary Users
+
+Admin (Teacher / Academy Owner)
+
+3. Key Features Summary
+Feature	Description
+Website Frontend	Public website for parents
+CMS Admin Panel	Inquiries, blog & pages management
+City-wise Pages	Pakistan ki har bari city ka separate page
+Inquiry System	Form submissions stored in CMS
+Blog System	Blog create, edit & delete
+SEO Friendly	Google ranking ke liye optimized
+Secure Login	Admin-only CMS access
+4. Website Pages (Frontend)
+4.1 Home Page
+
+Purpose: Trust + Conversion
+
+Sections:
+
+Hero section (Online Quran Teaching for Kids)
+
+Why Choose Us
+
+Courses Offered
+
+Cities We Serve
+
+Parent Testimonials
+
+Inquiry Form
+
+Footer (Contact + Links)
+
+4.2 About Us Page
+
+Academy introduction
+
+Teaching methodology
+
+Experience & vision
+
+Female-friendly & child-safe teaching
+
+4.3 Courses Page
+
+Courses list:
+
+Noorani Qaida
+
+Nazra Quran
+
+Quran with Tajweed
+
+Basic Islamic Duas
+
+Kalmas & Namaz
+
+Each course:
+
+Short description
+
+Age group
+
+Duration
+
+4.4 City Pages (SEO Important)
+
+Requirement:
+Pakistan ki har bari city ka separate page
+
+Sample Cities:
+
+Karachi
+
+Lahore
+
+Islamabad
+
+Rawalpindi
+
+Faisalabad
+
+Multan
+
+Gujranwala
+
+Sialkot
+
+Peshawar
+
+Quetta
+
+Hyderabad
+
+Sukkur
+
+Bahawalpur
+
+Rahim Yar Khan
+
+Sargodha
+
+Sheikhupura
+
+Abbottabad
+
+Mingora
+
+Mardan
+
+Dera Ghazi Khan
+
+👉 Each City Page Content:
+
+“Online Quran Teaching in [City Name]”
+
+City-specific SEO text
+
+Benefits of online Quran classes
+
+Inquiry form (auto city detect)
+
+4.5 Blog Page
+
+Islamic education blogs
+
+Parenting & Quran learning tips
+
+SEO optimized articles
+
+4.6 Contact / Inquiry Page
+
+Fields:
+
+Parent Name
+
+Child Name
+
+Child Age
+
+City (dropdown)
+
+WhatsApp Number
+
+Email
+
+Course Interested
+
+Message
+
+Submit button
+
+5. CMS Admin Panel (Backend)
+5.1 Admin Login
+
+Credentials (As Provided):
+
+Email: sameerliaqat81@gmail.com
+
+Password: @@@@Sameer12345
+
+(Admin can change later)
+
+5.2 Dashboard
+
+Total inquiries count
+
+New inquiries today
+
+Blog posts count
+
+Cities pages count
+
+5.3 Inquiry Management System
+
+View all inquiries
+
+Filter by city
+
+Filter by course
+
+Mark inquiry as:
+
+New
+
+Contacted
+
+Enrolled
+
+Delete inquiry
+
+5.4 Blog Management
+
+Admin can:
+
+Create blog
+
+Edit blog
+
+Delete blog
+
+SEO fields:
+
+Meta title
+
+Meta description
+
+Slug
+
+5.5 City Page Management
+
+Add new city page
+
+Edit city content
+
+Enable / Disable city page
+
+SEO settings per city
+
+5.6 CMS Settings
+
+Website logo upload
+
+Website colors
+
+Contact info update
+
+Social links
+
+6. User Roles
+Role	Permissions
+Admin	Full access
+Visitor	Only frontend access
+7. UI / UX Design
+Color Theme (Chosen)
+
+Primary: Emerald Green (#0f9d58)
+
+Secondary: White (#ffffff)
+
+Accent: Gold (#f4b400)
+
+Design Style:
+
+Clean
+
+Islamic
+
+Child-friendly
+
+Mobile-first
+
+8. Technology Stack (Suggested)
+Frontend
+
+HTML, CSS, JavaScript
+
+React / Next.js (SEO friendly)
+
+Backend
+
+Node.js + Express OR Laravel
+
+REST API
+
+Database
+
+MySQL / PostgreSQL
+
+CMS
+
+Custom CMS (Admin Panel)
+
+Hosting
+
+VPS / Cloud (Hostinger / Contabo / AWS)
+
+9. Security Requirements
+
+Admin authentication
+
+Password hashing
+
+Form validation
+
+Spam protection (captcha optional)
+
+HTTPS SSL
+
+10. SEO Requirements
+
+SEO-friendly URLs
+
+Meta titles & descriptions
+
+City-wise keyword targeting
+
+Fast loading
+
+Mobile optimized
+
+Google indexing ready
+
+11. Performance Requirements
+
+Page load < 3 seconds
+
+CMS fast filtering
+
+Responsive on all devices
