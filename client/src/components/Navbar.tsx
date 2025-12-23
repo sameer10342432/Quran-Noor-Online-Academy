@@ -1,7 +1,9 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, BookOpen } from "lucide-react";
+import { Menu, X, LogIn } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+
+import { BookOpen } from "lucide-react";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,15 +19,21 @@ export function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full glass border-b border-primary/10">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="bg-primary/10 p-2 rounded-lg group-hover:bg-primary/20 transition-colors">
-            <BookOpen className="w-6 h-6 text-primary" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="relative flex items-center justify-center w-12 h-12 bg-gradient-to-br from-primary to-emerald-700 rounded-xl shadow-lg shadow-primary/20 transform group-hover:scale-105 transition-all duration-300">
+            <BookOpen className="w-7 h-7 text-[#f4b400]" />
+            <div className="absolute -top-1 -right-1 w-3 h-3 bg-[#f4b400] rounded-full border-2 border-white animate-pulse" />
           </div>
-          <span className="font-heading font-bold text-xl text-primary">
-            Quran Noor
-          </span>
+          <div className="flex flex-col">
+            <span className="font-heading font-bold text-2xl text-primary leading-none tracking-tight">
+              Quran Noor
+            </span>
+            <span className="text-[10px] font-bold tracking-[0.2em] text-[#f4b400] uppercase">
+              Online Academy
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
@@ -34,9 +42,8 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                location === link.href ? "text-primary" : "text-muted-foreground"
-              }`}
+              className={`text-sm font-medium transition-colors hover:text-primary ${location === link.href ? "text-primary" : "text-muted-foreground"
+                }`}
             >
               {link.label}
             </Link>
@@ -65,9 +72,8 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-lg font-medium py-2 ${
-                  location === link.href ? "text-primary" : "text-foreground/80"
-                }`}
+                className={`text-lg font-medium py-2 ${location === link.href ? "text-primary" : "text-foreground/80"
+                  }`}
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}

@@ -28,16 +28,16 @@ const courses = [
     icon: Trophy
   },
   {
-    title: "Hifz (Memorization)",
+    title: "Hifz Program",
     description: "Commit the Holy Quran to heart with our systematic memorization program under expert guidance.",
     features: ["Systematic Plan", "Regular Revision", "Memory Retention", "Ijazah Certification"],
     color: "from-orange-500 to-orange-600",
     icon: Brain
   },
   {
-    title: "Islamic Studies",
-    description: "Learn about the basics of Islam, Salah, Kalimas, Duas, and Islamic history and values.",
-    features: ["Daily Duas", "Method of Salah", "Seerah of Prophet", "Islamic Etiquette"],
+    title: "Basic Islamic Duas",
+    description: "Learn essential daily Duas, Kalimas, and the method of Salah (Prayer). Perfect for kids and new Muslims.",
+    features: ["Daily Duas", "Six Kalimas", "Method of Salah", "Islamic Etiquette"],
     color: "from-teal-500 to-teal-600",
     icon: Lightbulb
   }
@@ -47,7 +47,7 @@ export default function Courses() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
+
       <section className="pt-24 pb-12 bg-muted/30">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-heading font-bold text-primary mb-6">Our Courses</h1>
@@ -71,7 +71,7 @@ export default function Courses() {
                 <div className="p-8 flex-1 flex flex-col">
                   <h3 className="text-2xl font-bold mb-2">{course.title}</h3>
                   <p className="text-muted-foreground mb-8 flex-1 text-sm">{course.description}</p>
-                  
+
                   <div className="space-y-3 mb-8">
                     {course.features.map((feature, fIdx) => (
                       <div key={fIdx} className="flex items-center gap-3">

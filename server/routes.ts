@@ -208,8 +208,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     });
   }
 
-  // Seed Teachers (optional - tables created via Drizzle migration)
-  // To enable: run `npm run db:push` to create the tables
+  // Seed Teachers
   try {
     const existingTeachers = await storage.getTeachers();
     if (existingTeachers.length === 0) {
@@ -220,37 +219,52 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         experience: 15,
         certification: "Al-Azhar University, Cairo",
       });
+      await storage.createTeacher({
+        name: "Ustaza Fatima Khan",
+        email: "fatima@qurannoor.com",
+        specialization: "Noorani Qaida & Kids Classes",
+        experience: 10,
+        certification: "Islamic Academy of Pakistan",
+        availability: "Weekdays & Weekends"
+      });
     }
   } catch (err) {
     // Tables don't exist yet - that's okay
   }
 
+  // Seed Cities
   const cities = await storage.getCities();
   if (cities.length === 0) {
-    await storage.createCity({
-      name: "Karachi",
-      slug: "karachi",
-      content: "Online Quran teaching in Karachi with qualified tutors.",
-      isActive: true,
-      metaTitle: "Online Quran Classes in Karachi",
-      metaDescription: "Learn Quran online in Karachi with expert teachers."
-    });
-    await storage.createCity({
-      name: "Lahore",
-      slug: "lahore",
-      content: "Best Online Quran Academy in Lahore.",
-      isActive: true,
-      metaTitle: "Online Quran Classes in Lahore",
-      metaDescription: "Learn Quran online in Lahore."
-    });
-    await storage.createCity({
-      name: "Islamabad",
-      slug: "islamabad",
-      content: "Online Quran Tutors in Islamabad.",
-      isActive: true,
-      metaTitle: "Online Quran Classes in Islamabad",
-      metaDescription: "Learn Quran online in Islamabad."
-    });
+    const cityList = [
+      "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan",
+      "Gujranwala", "Sialkot", "Peshawar", "Quetta", "Hyderabad", "Sukkur",
+      "Bahawalpur", "Rahim Yar Khan", "Sargodha", "Sheikhupura", "Abbottabad",
+      "Mingora", "Mardan", "Dera Ghazi Khan"
+    ];
+
+    for (const cityName of cityList) {
+      const slug = cityName.toLowerCase().replace(/ /g, "-");
+      await storage.createCity({
+        name: cityName,
+        slug: slug,
+        content: `
+# Online Quran Teaching in ${cityName}
+
+Are you looking for the best **Online Quran Classes in ${cityName}**? Quran Noor Online Academy provides high-quality Islamic education for kids and adults in ${cityName} and surrounding areas.
+
+## Why Choose Us in ${cityName}?
+
+- **Expert Tutors**: We have certified male and female teachers available for students in ${cityName}.
+- **Flexible Timings**: Classes are scheduled according to your convenience in ${cityName}.
+- **One-on-One Attention**: Personalized learning ensures better progress.
+
+Connect with us today to start your spiritual journey from the comfort of your home in ${cityName}.
+        `,
+        isActive: true,
+        metaTitle: `Online Quran Classes in ${cityName} - Expert Tutors`,
+        metaDescription: `Learn Quran online in ${cityName} with qualified teachers. Tajweed, Nazra, and Hifz courses available for kids and adults in ${cityName}.`
+      });
+    }
   }
 
   return httpServer;

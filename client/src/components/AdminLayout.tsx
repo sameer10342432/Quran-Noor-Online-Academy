@@ -1,6 +1,6 @@
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, FileText, Map, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Map, LogOut, UserCircle, Calendar } from "lucide-react";
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const { logoutMutation } = useAuth();
@@ -9,6 +9,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   const links = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/inquiries", label: "Inquiries", icon: Users },
+    { href: "/admin/students", label: "Students", icon: UserCircle },
+    { href: "/admin/schedule", label: "Class Schedule", icon: Calendar },
     { href: "/admin/blogs", label: "Blogs", icon: FileText },
     { href: "/admin/cities", label: "City Pages", icon: Map },
   ];
@@ -24,11 +26,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           {links.map((link) => (
             <Link key={link.href} href={link.href}>
               <div
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-colors ${
-                  location === link.href
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                }`}
+                className={`flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-colors ${location === link.href
+                  ? "bg-primary text-white shadow-lg shadow-primary/20"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
               >
                 <link.icon className="w-5 h-5" />
                 <span className="font-medium">{link.label}</span>

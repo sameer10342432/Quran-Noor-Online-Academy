@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/use-auth";
 import { ProtectedRoute } from "./lib/protected-route";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
@@ -24,6 +25,8 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminInquiries from "@/pages/admin/AdminInquiries";
 import AdminBlogs from "@/pages/admin/AdminBlogs";
 import AdminCities from "@/pages/admin/AdminCities";
+import AdminStudents from "@/pages/admin/AdminStudents";
+import AdminSchedule from "@/pages/admin/AdminSchedule";
 
 function Router() {
   return (
@@ -39,7 +42,7 @@ function Router() {
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/:slug" component={BlogPost} />
       <Route path="/city/:slug" component={City} />
-      
+
       {/* Auth */}
       <Route path="/auth" component={AuthPage} />
 
@@ -48,6 +51,8 @@ function Router() {
       <ProtectedRoute path="/admin/inquiries" component={AdminInquiries} />
       <ProtectedRoute path="/admin/blogs" component={AdminBlogs} />
       <ProtectedRoute path="/admin/cities" component={AdminCities} />
+      <ProtectedRoute path="/admin/students" component={AdminStudents} />
+      <ProtectedRoute path="/admin/schedule" component={AdminSchedule} />
 
       {/* Fallback */}
       <Route component={NotFound} />
@@ -62,6 +67,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <WhatsAppFloat />
         </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>

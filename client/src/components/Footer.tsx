@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Instagram, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, BookOpen } from "lucide-react";
 
 export function Footer() {
   return (
@@ -8,7 +8,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <h3 className="font-heading text-2xl font-bold text-primary">Quran Noor</h3>
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-[#f4b400]">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="font-heading text-xl font-bold text-primary">Quran Noor</h3>
+            </div>
             <p className="text-muted-foreground leading-relaxed text-sm">
               Connecting students with expert Quran teachers worldwide. Learn from the comfort of your home.
             </p>
