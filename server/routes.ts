@@ -134,6 +134,69 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
     res.sendStatus(204);
   });
 
+  // === Teachers ===
+  app.get("/api/teachers", async (req, res) => {
+    const teachers = await storage.getTeachers();
+    res.json(teachers);
+  });
+
+  // === Students ===
+  app.post("/api/student-login", async (req, res) => {
+    try {
+      const { email, password } = req.body;
+      const student = await storage.getStudentByEmail(email);
+      if (student && student.password === password) {
+        res.json({ success: true, student: { id: student.id, name: student.name, email: student.email } });
+      } else {
+        res.status(401).json({ message: "Invalid credentials" });
+      }
+    } catch (err) {
+      res.status(500).json({ message: "Error logging in" });
+    }
+  });
+
+  app.post("/api/student-signup", async (req, res) => {
+    try {
+      const { email, password, name, age, parentEmail } = req.body;
+      const existingStudent = await storage.getStudentByEmail(email);
+      if (existingStudent) {
+        return res.status(400).json({ message: "Email already registered" });
+      }
+      const student = await storage.createStudent({
+        email,
+        password,
+        name,
+        age,
+        parentEmail,
+      });
+      res.status(201).json({ success: true, student });
+    } catch (err) {
+      res.status(500).json({ message: "Error creating account" });
+    }
+  });
+
+  // === Class Scheduling ===
+  app.get("/api/class-schedules", async (req, res) => {
+    const schedules = await storage.getClassSchedules();
+    res.json(schedules);
+  });
+
+  app.post("/api/schedule-class", async (req, res) => {
+    try {
+      const { date, time, duration, course, name, email } = req.body;
+      const schedule = await storage.createClassSchedule({
+        teacherId: 1, // Default to first teacher
+        date,
+        time,
+        duration,
+        course,
+      });
+      res.status(201).json({ success: true, schedule });
+    } catch (err) {
+      res.status(500).json({ message: "Error scheduling class" });
+    }
+  });
+
   // Seed Data (Admin user)
   const existingUser = await storage.getUserByUsername("sameerliaqat81@gmail.com");
   if (!existingUser) {
@@ -143,6 +206,23 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       password: hashedPassword,
       role: "admin",
     });
+  }
+
+  // Seed Teachers (optional - tables created via Drizzle migration)
+  // To enable: run `npm run db:push` to create the tables
+  try {
+    const existingTeachers = await storage.getTeachers();
+    if (existingTeachers.length === 0) {
+      await storage.createTeacher({
+        name: "Ustaz Muhammad Ali",
+        email: "muhammadali@qurannoor.com",
+        specialization: "Tajweed & Quran Recitation",
+        experience: 15,
+        certification: "Al-Azhar University, Cairo",
+      });
+    }
+  } catch (err) {
+    // Tables don't exist yet - that's okay
   }
 
   const cities = await storage.getCities();

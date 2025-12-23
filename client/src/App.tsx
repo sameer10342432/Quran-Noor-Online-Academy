@@ -11,6 +11,9 @@ import Home from "@/pages/Home";
 import Courses from "@/pages/Courses";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
+import Teachers from "@/pages/Teachers";
+import StudentLogin from "@/pages/StudentLogin";
+import Scheduling from "@/pages/Scheduling";
 import BlogIndex from "@/pages/BlogIndex";
 import BlogPost from "@/pages/BlogPost";
 import City from "@/pages/City";
@@ -30,6 +33,9 @@ function Router() {
       <Route path="/courses" component={Courses} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/teachers" component={Teachers} />
+      <Route path="/student-login" component={StudentLogin} />
+      <Route path="/schedule" component={Scheduling} />
       <Route path="/blog" component={BlogIndex} />
       <Route path="/blog/:slug" component={BlogPost} />
       <Route path="/city/:slug" component={City} />

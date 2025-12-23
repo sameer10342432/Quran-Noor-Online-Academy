@@ -18,8 +18,8 @@ export default function Home() {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative pt-20 pb-32 overflow-hidden islamic-pattern">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background" />
+      <section className="relative pt-20 pb-32 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
             <div className="lg:w-1/2 space-y-8 text-center lg:text-left">

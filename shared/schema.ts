@@ -56,6 +56,52 @@ export const cities = pgTable("cities", {
 
 export const insertCitySchema = createInsertSchema(cities).omit({ id: true });
 
+// === TEACHERS ===
+export const teachers = pgTable("teachers", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  specialization: text("specialization").notNull(), // Noorani Qaida, Tajweed, Hifz, etc.
+  bio: text("bio"),
+  image: text("image"),
+  experience: integer("experience").notNull(), // years
+  certification: text("certification"),
+  availability: text("availability").default("available").notNull(),
+  rating: integer("rating").default(5),
+});
+
+export const insertTeacherSchema = createInsertSchema(teachers).omit({ id: true });
+
+// === STUDENTS ===
+export const students = pgTable("students", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
+  password: text("password").notNull(),
+  age: integer("age"),
+  course: text("course"), // enrolled course
+  parentEmail: text("parent_email"),
+  status: text("status").default("active").notNull(),
+  enrolledAt: timestamp("enrolled_at").defaultNow(),
+});
+
+export const insertStudentSchema = createInsertSchema(students).omit({ id: true, enrolledAt: true });
+
+// === CLASS SCHEDULES ===
+export const classSchedules = pgTable("class_schedules", {
+  id: serial("id").primaryKey(),
+  teacherId: integer("teacher_id").notNull(),
+  studentId: integer("student_id"),
+  date: varchar("date").notNull(),
+  time: varchar("time").notNull(),
+  duration: integer("duration").notNull(), // minutes
+  course: text("course").notNull(),
+  status: text("status").default("scheduled").notNull(), // scheduled, completed, cancelled
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertClassScheduleSchema = createInsertSchema(classSchedules).omit({ id: true, createdAt: true });
+
 // === TYPES ===
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -68,3 +114,12 @@ export type InsertBlog = z.infer<typeof insertBlogSchema>;
 
 export type City = typeof cities.$inferSelect;
 export type InsertCity = z.infer<typeof insertCitySchema>;
+
+export type Teacher = typeof teachers.$inferSelect;
+export type InsertTeacher = z.infer<typeof insertTeacherSchema>;
+
+export type Student = typeof students.$inferSelect;
+export type InsertStudent = z.infer<typeof insertStudentSchema>;
+
+export type ClassSchedule = typeof classSchedules.$inferSelect;
+export type InsertClassSchedule = z.infer<typeof insertClassScheduleSchema>;

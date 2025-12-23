@@ -1,4 +1,4 @@
-import { users, inquiries, blogs, cities, type User, type InsertUser, type Inquiry, type InsertInquiry, type Blog, type InsertBlog, type City, type InsertCity } from "@shared/schema";
+import { users, inquiries, blogs, cities, teachers, students, classSchedules, type User, type InsertUser, type Inquiry, type InsertInquiry, type Blog, type InsertBlog, type City, type InsertCity, type Teacher, type InsertTeacher, type Student, type InsertStudent, type ClassSchedule, type InsertClassSchedule } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 import session from "express-session";
@@ -31,6 +31,23 @@ export interface IStorage {
   createCity(city: InsertCity): Promise<City>;
   updateCity(id: number, updates: Partial<InsertCity>): Promise<City>;
   deleteCity(id: number): Promise<void>;
+
+  // Teachers
+  getTeachers(): Promise<Teacher[]>;
+  getTeacherById(id: number): Promise<Teacher | undefined>;
+  createTeacher(teacher: InsertTeacher): Promise<Teacher>;
+  updateTeacher(id: number, updates: Partial<InsertTeacher>): Promise<Teacher>;
+
+  // Students
+  getStudentByEmail(email: string): Promise<Student | undefined>;
+  createStudent(student: InsertStudent): Promise<Student>;
+  getStudentById(id: number): Promise<Student | undefined>;
+
+  // Class Schedules
+  getClassSchedules(): Promise<ClassSchedule[]>;
+  getClassSchedulesByTeacher(teacherId: number): Promise<ClassSchedule[]>;
+  createClassSchedule(schedule: InsertClassSchedule): Promise<ClassSchedule>;
+  updateClassSchedule(id: number, updates: Partial<InsertClassSchedule>): Promise<ClassSchedule>;
 
   sessionStore: session.SessionStore;
 }
@@ -125,6 +142,61 @@ export class DatabaseStorage implements IStorage {
 
   async deleteCity(id: number): Promise<void> {
     await db.delete(cities).where(eq(cities.id, id));
+  }
+
+  // Teachers
+  async getTeachers(): Promise<Teacher[]> {
+    return await db.select().from(teachers);
+  }
+
+  async getTeacherById(id: number): Promise<Teacher | undefined> {
+    const [teacher] = await db.select().from(teachers).where(eq(teachers.id, id));
+    return teacher || undefined;
+  }
+
+  async createTeacher(insertTeacher: InsertTeacher): Promise<Teacher> {
+    const [teacher] = await db.insert(teachers).values(insertTeacher).returning();
+    return teacher;
+  }
+
+  async updateTeacher(id: number, updates: Partial<InsertTeacher>): Promise<Teacher> {
+    const [teacher] = await db.update(teachers).set(updates).where(eq(teachers.id, id)).returning();
+    return teacher;
+  }
+
+  // Students
+  async getStudentByEmail(email: string): Promise<Student | undefined> {
+    const [student] = await db.select().from(students).where(eq(students.email, email));
+    return student || undefined;
+  }
+
+  async createStudent(insertStudent: InsertStudent): Promise<Student> {
+    const [student] = await db.insert(students).values(insertStudent).returning();
+    return student;
+  }
+
+  async getStudentById(id: number): Promise<Student | undefined> {
+    const [student] = await db.select().from(students).where(eq(students.id, id));
+    return student || undefined;
+  }
+
+  // Class Schedules
+  async getClassSchedules(): Promise<ClassSchedule[]> {
+    return await db.select().from(classSchedules).orderBy(desc(classSchedules.date));
+  }
+
+  async getClassSchedulesByTeacher(teacherId: number): Promise<ClassSchedule[]> {
+    return await db.select().from(classSchedules).where(eq(classSchedules.teacherId, teacherId)).orderBy(desc(classSchedules.date));
+  }
+
+  async createClassSchedule(insertSchedule: InsertClassSchedule): Promise<ClassSchedule> {
+    const [schedule] = await db.insert(classSchedules).values(insertSchedule).returning();
+    return schedule;
+  }
+
+  async updateClassSchedule(id: number, updates: Partial<InsertClassSchedule>): Promise<ClassSchedule> {
+    const [schedule] = await db.update(classSchedules).set(updates).where(eq(classSchedules.id, id)).returning();
+    return schedule;
   }
 }
 
