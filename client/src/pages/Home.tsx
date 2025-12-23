@@ -6,6 +6,9 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { InquiryForm } from "@/components/InquiryForm";
 import { Button } from "@/components/ui/button";
 import { useCities } from "@/hooks/use-cities";
+import quranImg from "@assets/stock_images/holy_quran_with_beau_8020bcbb.jpg";
+import classroomImg from "@assets/stock_images/modern_classroom_wit_48cddb05.jpg";
+import studentsImg from "@assets/stock_images/group_of_diverse_stu_50537291.jpg";
 
 export default function Home() {
   const { cities } = useCities();
@@ -91,13 +94,16 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { title: "Noorani Qaida", level: "Beginner", desc: "The foundation course for beginners to learn Arabic letters." },
-              { title: "Nazra Quran", level: "Intermediate", desc: "Learn to read the Quran fluently with basic Tajweed rules." },
-              { title: "Hifz Program", level: "Advanced", desc: "Memorization course with systematic revision plans." }
+              { title: "Noorani Qaida", level: "Beginner", desc: "The foundation course for beginners to learn Arabic letters.", icon: BookOpen, color: "from-blue-500 to-blue-600" },
+              { title: "Nazra Quran", level: "Intermediate", desc: "Learn to read the Quran fluently with basic Tajweed rules.", icon: BookOpen, color: "from-green-500 to-green-600" },
+              { title: "Hifz Program", level: "Advanced", desc: "Memorization course with systematic revision plans.", icon: BookOpen, color: "from-purple-500 to-purple-600" }
             ].map((course, i) => (
               <div key={i} className="group relative bg-card border border-border rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
-                <div className="h-48 bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center p-6">
-                  <BookOpen className="w-16 h-16 text-white/90" />
+                <div className={`h-48 bg-gradient-to-br ${course.color} flex items-center justify-center p-6 relative overflow-hidden`}>
+                  <div className="absolute inset-0 opacity-10 dark:opacity-20">
+                    <img src={classroomImg} alt="Course preview" className="w-full h-full object-cover" />
+                  </div>
+                  <course.icon className="w-16 h-16 text-white/90 relative z-10" />
                 </div>
                 <div className="p-6">
                   <span className="text-xs font-bold tracking-wider text-accent uppercase">{course.level}</span>

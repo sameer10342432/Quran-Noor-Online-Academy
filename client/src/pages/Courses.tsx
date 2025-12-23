@@ -3,38 +3,43 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Check } from "lucide-react";
+import { Check, BookOpen, Zap, Trophy, Brain, Lightbulb } from "lucide-react";
 
 const courses = [
   {
     title: "Noorani Qaida",
     description: "The fundamental course for beginners of all ages. Learn Arabic alphabets, pronunciation, and connecting letters.",
     features: ["Arabic Alphabet", "Pronunciation (Makharij)", "Connecting Letters", "Basic Tajweed Rules"],
-    color: "bg-blue-500"
+    color: "from-blue-500 to-blue-600",
+    icon: BookOpen
   },
   {
     title: "Nazra Quran",
     description: "Read the Quran fluently by looking at the Mushaf. Focus on correct pronunciation and flow.",
     features: ["Fluent Reading", "Tajweed Application", "Daily Revision", "Correction of Mistakes"],
-    color: "bg-green-500"
+    color: "from-green-500 to-green-600",
+    icon: Zap
   },
   {
     title: "Tajweed Ul Quran",
     description: "Master the rules of recitation. Learn characteristics of letters, stops, and beautiful recitation styles.",
     features: ["Advanced Rules", "Melodious Recitation", "Stop Signs", "Heavy & Light Letters"],
-    color: "bg-purple-500"
+    color: "from-purple-500 to-purple-600",
+    icon: Trophy
   },
   {
     title: "Hifz (Memorization)",
     description: "Commit the Holy Quran to heart with our systematic memorization program under expert guidance.",
     features: ["Systematic Plan", "Regular Revision", "Memory Retention", "Ijazah Certification"],
-    color: "bg-orange-500"
+    color: "from-orange-500 to-orange-600",
+    icon: Brain
   },
   {
     title: "Islamic Studies",
     description: "Learn about the basics of Islam, Salah, Kalimas, Duas, and Islamic history and values.",
     features: ["Daily Duas", "Method of Salah", "Seerah of Prophet", "Islamic Etiquette"],
-    color: "bg-teal-500"
+    color: "from-teal-500 to-teal-600",
+    icon: Lightbulb
   }
 ];
 
@@ -56,11 +61,16 @@ export default function Courses() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
             {courses.map((course, idx) => (
-              <div key={idx} className="bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-                <div className={`h-2 ${course.color}`} />
+              <div key={idx} className="bg-card rounded-2xl border border-border shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col group">
+                <div className={`h-32 bg-gradient-to-r ${course.color} flex items-center justify-center relative overflow-hidden`}>
+                  <div className="absolute inset-0 opacity-10 dark:opacity-20">
+                    <div className="absolute inset-0 bg-grid-pattern" />
+                  </div>
+                  <course.icon className="w-16 h-16 text-white/90 relative z-10 group-hover:scale-110 transition-transform duration-300" />
+                </div>
                 <div className="p-8 flex-1 flex flex-col">
-                  <h3 className="text-2xl font-bold mb-4">{course.title}</h3>
-                  <p className="text-muted-foreground mb-8 flex-1">{course.description}</p>
+                  <h3 className="text-2xl font-bold mb-2">{course.title}</h3>
+                  <p className="text-muted-foreground mb-8 flex-1 text-sm">{course.description}</p>
                   
                   <div className="space-y-3 mb-8">
                     {course.features.map((feature, fIdx) => (
